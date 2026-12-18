@@ -1,0 +1,21 @@
+# Dependencies and build output are produced inside the image
+node_modules
+dist
+coverage
+
+# Local configuration and secrets never go into an image
+.env*
+
+# Not needed for the build
+.git
+.githooks
+.idea
+.vscode
+.claude
+.playwright-mcp
+*.md
+*.log
+*.tsbuildinfo
+.eslintcache
+Dockerfile
+.dockerignore
