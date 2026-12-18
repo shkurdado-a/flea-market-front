@@ -7,7 +7,7 @@ const auth = useAuthStore()
 <template>
   <main class="home">
     <h1 class="home-title">Listings</h1>
-    <p class="home-lead">Buy and sell things near you. You can also give them away for free.</p>
+    <p class="home-lead">Buy and sell things near you.</p>
     <p v-if="auth.user" class="home-lead">Signed in as {{ auth.user.name }}.</p>
   </main>
 </template>
