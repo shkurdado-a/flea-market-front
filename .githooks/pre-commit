@@ -1,0 +1,17 @@
+#!/bin/sh
+# Blocks commits that contain Cyrillic text: this repository is public and English-only.
+# Checks the full staged content of every added or modified text file.
+
+export LC_ALL=C.UTF-8
+
+files=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$files" ] && exit 0
+
+matches=$(git diff --cached --name-only --diff-filter=ACMR -z |
+  xargs -0 git grep --cached -nI -P '\p{Cyrillic}' -- 2>/dev/null)
+
+if [ -n "$matches" ]; then
+  echo "pre-commit: Cyrillic text found in staged files (English only):" >&2
+  echo "$matches" | cut -c1-200 >&2
+  exit 1
+fi
