@@ -1,0 +1,10 @@
+# nginx 1.30.6 from the base image; fixed in 1.30.7, which the stable tag does
+# not ship yet. None is reachable here: the container serves static files over
+# plain HTTP/1.1, with no TLS, HTTP/2, HTTP/3, mail proxy or resolver.
+# Remove this list once nginxinc/nginx-unprivileged:stable-alpine has 1.30.7.
+CVE-2026-113425
+CVE-2026-121810
+CVE-2026-123007
+CVE-2026-123633
+CVE-2026-118899
+CVE-2026-123634
